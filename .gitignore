@@ -1,0 +1,10 @@
+# env
+.env
+.env.*
+
+# app
+application-prod.yml
+
+# key
+secret.key
+*.pem
