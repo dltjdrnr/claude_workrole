@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>문의 결과</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #f4f6f9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+      width: 100%;
+      max-width: 560px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: #1a73e8;
+      color: #fff;
+      padding: 18px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body { padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+
+    /* 질문 영역 */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #1a73e8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .query-box {
+      background: #f1f3f4;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #202124;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    /* 이미지 영역 */
+    .image-box {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #e8eaed;
+    }
+    .image-box img {
+      width: 100%;
+      display: block;
+      max-height: 300px;
+      object-fit: contain;
+      background: #f8f9fa;
+    }
+
+    /* 답변 영역 */
+    .answer-box {
+      background: #e8f0fe;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 14px;
+      color: #202124;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* 버튼 */
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.15s;
+      text-decoration: none;
+    }
+    .btn-back:hover { background: #1558c0; }
+
+    .no-data {
+      text-align: center;
+      color: #999;
+      font-size: 14px;
+      padding: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="card-header">📋 문의 처리 결과</div>
+  <div class="card-body" id="content">
+    <div class="no-data">데이터를 불러오는 중...</div>
+  </div>
+</div>
+
+<script>
+  // sessionStorage에서 데이터 수신
+  const raw = sessionStorage.getItem("ict_result");
+
+  const content = document.getElementById("content");
+
+  if (!raw) {
+    content.innerHTML = '<div class="no-data">전달된 데이터가 없습니다.<br><a class="btn-back" href="index.html">← 돌아가기</a></div>';
+  } else {
+    const { query, imageSrc, answer } = JSON.parse(raw);
+    sessionStorage.removeItem("ict_result");   // 1회성 데이터 삭제
+
+    let html = "";
+
+    // 원본 질문
+    if (query) {
+      html += `
+        <div>
+          <div class="section-label">📝 원본 질문</div>
+          <div class="query-box">${escapeHtml(query)}</div>
+        </div>`;
+    }
+
+    // 첨부 이미지
+    if (imageSrc) {
+      html += `
+        <div>
+          <div class="section-label">🖼 첨부 이미지</div>
+          <div class="image-box"><img src="${imageSrc}" alt="첨부 이미지"></div>
+        </div>`;
+    }
+
+    // AI 답변
+    html += `
+      <div>
+        <div class="section-label">🤖 AI 분석 결과</div>
+        <div class="answer-box">${escapeHtml(answer)}</div>
+      </div>`;
+
+    // 돌아가기
+    html += `<div><a class="btn-back" href="index.html">← 새 문의하기</a></div>`;
+
+    content.innerHTML = html;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+</script>
+</body>
+</html>

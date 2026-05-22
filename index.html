@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>채팅 문의</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="chat-wrap">
+  <div class="chat-header">💬 업무 문의 채팅</div>
+
+  <div class="chat-messages" id="messages">
+    <div class="msg bot">
+      <div class="msg-bubble">안녕하세요! 무엇이 궁금하신가요?<br>텍스트 또는 이미지를 첨부해 문의해 주세요.</div>
+    </div>
+  </div>
+
+  <!-- 이미지 미리보기 영역 -->
+  <div class="preview-wrap" id="previewWrap" style="display:none;">
+    <div class="preview-inner">
+      <img id="previewImg" src="" alt="첨부 이미지">
+      <button type="button" id="removeImg" title="이미지 제거">✕</button>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <!-- 이미지 첨부 버튼 -->
+    <label for="imageInput" class="attach-btn" title="이미지 첨부">📎</label>
+    <input type="file" id="imageInput" accept="image/*" style="display:none;">
+
+    <textarea id="inputBox" placeholder="메시지를 입력하세요..." rows="1"></textarea>
+    <button type="button" id="sendBtn">↑</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
